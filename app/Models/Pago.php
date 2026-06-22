@@ -17,6 +17,7 @@ class Pago extends Model
         'pedido_id',
         'metodo_pago',
         'monto',
+        'monto_recibido',
         'confirmado',
         'confirmado_por',  // FK al User (mesero) que confirmó
         'fecha_pago',

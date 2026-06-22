@@ -11,7 +11,7 @@
     <div class="text-sm mt-2 text-text-muted font-medium">Mesa {{ $pedido->mesa->numero }} • Pedido #{{ $pedido->id }}</div>
 </div>
 
-<div x-data="{ metodo: 'qr' }">
+<div x-data="pagoForm()">
     <form action="{{ route('mesero.pagos.store', $pedido) }}" method="POST" id="pagoForm">
         @csrf
         <h3 class="section-title">SELECCIONA MÉTODO DE PAGO</h3>
@@ -74,14 +74,41 @@
         </div>
     </div>
 
-    <div x-show="metodo === 'efectivo'" class="mb-6 card p-6 text-center border-l-4 border-l-success" style="display: none;" x-transition>
-        <div class="text-5xl mb-3">💵</div>
-        <h4 class="font-bold text-xl mb-2 text-success">Pago en Efectivo</h4>
-        <p class="text-sm text-text-muted">Recibe el dinero completo y entrega el vuelto antes de confirmar la operación.</p>
+    <div x-show="metodo === 'efectivo'" class="mb-6 card p-6 border-l-4 border-l-success" style="display: none;" x-transition>
+        <div class="text-center mb-4">
+            <div class="text-5xl mb-3">💵</div>
+            <h4 class="font-bold text-xl mb-1 text-success">Pago en Efectivo</h4>
+            <p class="text-sm text-text-muted">Ingresa el monto recibido para calcular el vuelto.</p>
+        </div>
+        
+        <div class="mb-4">
+            <label class="form-label text-center block">Monto Recibido (S/)</label>
+            <input type="number" form="pagoForm" name="monto_recibido" x-model="montoRecibido" step="0.10" min="{{ $pedido->total }}" class="form-input text-center text-2xl font-bold" placeholder="Ej: 50.00">
+        </div>
+        
+        <div class="bg-surface-3 p-4 rounded-xl text-center border border-outline">
+            <div class="text-sm font-bold text-text-muted uppercase mb-1">Vuelto a entregar</div>
+            <div class="text-3xl font-black" :class="vuelto > 0 ? 'text-success' : 'text-text-muted'" x-text="vuelto > 0 ? 'S/ ' + vuelto.toFixed(2) : 'S/ 0.00'"></div>
+        </div>
     </div>
 
-    <button type="submit" form="pagoForm" class="btn btn-success btn-full btn-lg font-extrabold text-base mb-8 shadow-lg shadow-green-900/50">
+    <button type="submit" form="pagoForm" class="btn btn-success btn-full btn-lg font-extrabold text-base mb-8 shadow-lg shadow-green-900/50" :disabled="metodo === 'efectivo' && (!montoRecibido || montoRecibido < {{ $pedido->total }})">
         CONFIRMAR PAGO
     </button>
 </div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('pagoForm', () => ({
+        metodo: 'qr',
+        total: {{ $pedido->total }},
+        montoRecibido: '',
+        get vuelto() {
+            const recibido = parseFloat(this.montoRecibido);
+            if (isNaN(recibido) || recibido < this.total) return 0;
+            return recibido - this.total;
+        }
+    }));
+});
+</script>
 @endsection

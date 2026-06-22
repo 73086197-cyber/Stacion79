@@ -34,8 +34,8 @@
                     </td>
                     <td class="flex gap-2">
                         @if($pedido->estado == 'atendido' && $pedido->pago)
-                            <a href="{{ route('boleta.pdf', $pedido) }}" class="btn btn-ghost" title="Descargar Boleta PDF">📄 PDF</a>
-                            <a href="{{ route('pos.print', $pedido) }}" target="_blank" class="btn btn-ghost" title="Imprimir Ticket POS">🖨️ POS</a>
+                            <a href="{{ route('admin.boleta.pdf', $pedido) }}" class="btn btn-ghost" title="Descargar Boleta PDF">📄 PDF</a>
+                            <a href="{{ route('admin.pos.print', $pedido) }}" target="_blank" class="btn btn-ghost" title="Imprimir Ticket POS">🖨️ POS</a>
                         @endif
                         
                         @if(!$pedido->estaFinalizado())

@@ -41,7 +41,8 @@ class PagoController extends Controller
     public function store(Request $request, Pedido $pedido)
     {
         $request->validate([
-            'metodo_pago' => 'required|in:qr,transferencia,efectivo',
+            'metodo_pago'    => 'required|in:qr,transferencia,efectivo',
+            'monto_recibido' => 'nullable|numeric|min:' . $pedido->total,
         ]);
 
         if ($pedido->estaFinalizado()) {
@@ -52,8 +53,9 @@ class PagoController extends Controller
             'pedido_id'      => $pedido->id,
             'metodo_pago'    => $request->metodo_pago,
             'monto'          => $pedido->total,
+            'monto_recibido' => $request->metodo_pago === 'efectivo' ? $request->monto_recibido : null,
             'confirmado'     => true,
-            'confirmado_por' => Auth::id(), // mesero que confirma
+            'confirmado_por' => Auth::id(),
             'fecha_pago'     => Carbon::now(),
         ]);
 

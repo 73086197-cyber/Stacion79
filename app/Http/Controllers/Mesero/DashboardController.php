@@ -11,9 +11,9 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $mesas = Mesa::with('pedidoActivo')->orderBy('numero')->get();
+        $mesas = Mesa::with(['pedidoActivo', 'reservaActiva'])->orderBy('numero')->get();
 
-        $mis_pedidos = Pedido::with(['mesa', 'detalles.producto'])
+        $mis_pedidos = Pedido::with(['mesa', 'detalles'])
             ->where('user_id', Auth::id())
             ->activos()
             ->latest()

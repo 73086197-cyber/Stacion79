@@ -19,8 +19,10 @@
             <select name="estado" class="form-control form-select" required>
                 <option value="disponible" {{ old('estado') == 'disponible' ? 'selected' : '' }}>Disponible</option>
                 <option value="ocupada" {{ old('estado') == 'ocupada' ? 'selected' : '' }}>Ocupada</option>
-                <option value="reservada" {{ old('estado') == 'reservada' ? 'selected' : '' }}>Reservada</option>
             </select>
+            <p class="text-xs text-text-muted mt-2">
+                ⚠️ Para crear una mesa "Reservada", primero guárdela como Disponible y luego registre la reserva en el <a href="{{ route('admin.reservas.index') }}" class="text-brand font-bold underline">Módulo de Reservas</a>.
+            </p>
         </div>
 
         <button type="submit" class="btn btn-primary w-full">Guardar Mesa</button>

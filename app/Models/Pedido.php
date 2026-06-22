@@ -22,6 +22,7 @@ class Pedido extends Model
         'total',
         'estado',
         'notas',
+        'cliente_nombre',
     ];
 
     protected function casts(): array
@@ -82,7 +83,8 @@ class Pedido extends Model
 
     public function scopeEnCocina(Builder $query): Builder
     {
-        return $query->whereIn('estado', [self::PENDIENTE, self::EN_PREPARACION]);
+        // Incluye 'listo' para que la comanda permanezca visible hasta que el mesero retire el plato
+        return $query->whereIn('estado', [self::PENDIENTE, self::EN_PREPARACION, self::LISTO]);
     }
 
     public function scopeActivos(Builder $query): Builder

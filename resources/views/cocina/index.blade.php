@@ -99,6 +99,11 @@
             border-top-color: var(--warning);
         }
 
+        .ticket.listo {
+            border-top-color: var(--success);
+            opacity: .7;
+        }
+
         /* Efecto pulse para pedidos retrasados (> 15 min) */
         .ticket.delayed {
             animation: pulse-border 2s infinite;
@@ -350,6 +355,11 @@
                             ✅ ¡Listo!
                         </button>
                     </template>
+                    <template x-if="pedido.estado === 'listo'">
+                        <div style="background:rgba(34,197,94,.15);border:1px solid var(--success);color:var(--success);text-align:center;padding:.75rem;border-radius:.5rem;font-weight:800;font-size:1rem;">
+                            ✅ ENTREGADO AL MESERO — Esperando cobro
+                        </div>
+                    </template>
                 </div>
 
             </div>
@@ -399,14 +409,10 @@
                 },
 
                 async cambiarEstado(id, nuevoEstado) {
-                    // Actualización optimista para UX súper rápida
+                    // Actualización optimista — solo cambia el estado en pantalla, nunca elimina la tarjeta
                     const index = this.pedidos.findIndex(p => p.id === id);
                     if (index > -1) {
-                        if (nuevoEstado === 'listo') {
-                            this.pedidos.splice(index, 1); // Desaparece inmediatamente
-                        } else {
-                            this.pedidos[index].estado = nuevoEstado;
-                        }
+                        this.pedidos[index].estado = nuevoEstado;
                     }
 
                     // Enviar a DB
@@ -424,7 +430,7 @@
                             })
                         });
 
-                        // Forzamos un fetch para asegurar consistencia
+                        // Forzamos un fetch para asegurar consistencia con la DB
                         this.fetchPedidos();
 
                     } catch (e) {

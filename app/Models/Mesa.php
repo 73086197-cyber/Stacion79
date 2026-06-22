@@ -39,6 +39,17 @@ class Mesa extends Model
             ->latest();
     }
 
+    /**
+     * Reserva activa asociada a esta mesa (hoy).
+     */
+    public function reservaActiva()
+    {
+        return $this->hasOne(Reserva::class)
+            ->where('estado', Reserva::ACTIVA)
+            ->whereDate('fecha', today())
+            ->latest();
+    }
+
     // ─── Scopes ───────────────────────────────────────────────────────────────
 
     public function scopeDisponibles(Builder $query): Builder

@@ -57,8 +57,12 @@
             @endforeach
         </div>
 
+        @if(request('dni_verificado'))
+            <input type="hidden" name="dni_verificado" value="{{ request('dni_verificado') }}">
+        @endif
+
         <!-- Inputs ocultos para enviar datos de cart en form submit -->
-        <template x-for="(item, id, index) in Object.entries(cart).map(([k,v])=>({id:k, ...v}))" :key="item.id">
+        <template x-for="(item, index) in Object.entries(cart).map(([k,v])=>({id:k, ...v}))" :key="item.id">
             <div>
                 <input type="hidden" :name="'productos['+index+'][id]'" :value="item.id">
                 <input type="hidden" :name="'productos['+index+'][cantidad]'" :value="item.qty">

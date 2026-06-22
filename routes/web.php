@@ -26,6 +26,10 @@ Route::middleware(['auth', 'role:admin'])
     // Mesas
     Route::resource('mesas', \App\Http\Controllers\Admin\MesaController::class);
 
+    // Reservas
+    Route::resource('reservas', \App\Http\Controllers\Admin\ReservaController::class);
+    Route::patch('reservas/{reserva}/asistio', [\App\Http\Controllers\Admin\ReservaController::class, 'asistio'])->name('reservas.asistio');
+
     // Categorías
     Route::resource('categorias', \App\Http\Controllers\Admin\CategoriaController::class);
 
@@ -62,24 +66,33 @@ Route::middleware(['auth', 'role:mesero'])
     Route::get('/', [\App\Http\Controllers\Mesero\DashboardController::class, 'index'])
         ->name('dashboard');
 
+    // Mesas (vista detallada por mesa — corrige el error 404)
+    Route::get('/mesas/{mesa}',               [\App\Http\Controllers\Mesero\MesaController::class, 'show'])          ->name('mesas.show');
+    Route::post('/mesas/{mesa}/verificar-dni', [\App\Http\Controllers\Mesero\MesaController::class, 'verificarDni']) ->name('mesas.verificar-dni');
+
     // Pedidos
-    Route::get('/pedidos',                   [\App\Http\Controllers\Mesero\PedidoController::class, 'index'])  ->name('pedidos.index');
-    Route::get('/pedidos/create',            [\App\Http\Controllers\Mesero\PedidoController::class, 'create']) ->name('pedidos.create');
-    Route::post('/pedidos',                  [\App\Http\Controllers\Mesero\PedidoController::class, 'store'])  ->name('pedidos.store');
-    Route::get('/pedidos/{pedido}',          [\App\Http\Controllers\Mesero\PedidoController::class, 'show'])   ->name('pedidos.show');
-    Route::patch('/pedidos/{pedido}/cancel', [\App\Http\Controllers\Mesero\PedidoController::class, 'cancelar'])->name('pedidos.cancelar');
+    Route::get('/pedidos',                    [\App\Http\Controllers\Mesero\PedidoController::class, 'index'])   ->name('pedidos.index');
+    Route::get('/pedidos/create',             [\App\Http\Controllers\Mesero\PedidoController::class, 'create'])  ->name('pedidos.create');
+    Route::post('/pedidos',                   [\App\Http\Controllers\Mesero\PedidoController::class, 'store'])   ->name('pedidos.store');
+    Route::get('/pedidos/{pedido}',           [\App\Http\Controllers\Mesero\PedidoController::class, 'show'])    ->name('pedidos.show');
+    Route::get('/pedidos/{pedido}/edit',      [\App\Http\Controllers\Mesero\PedidoController::class, 'edit'])    ->name('pedidos.edit');
+    Route::put('/pedidos/{pedido}',           [\App\Http\Controllers\Mesero\PedidoController::class, 'update'])  ->name('pedidos.update');
+    Route::patch('/pedidos/{pedido}/cancelar',[\App\Http\Controllers\Mesero\PedidoController::class, 'cancelar'])->name('pedidos.cancelar');
+    Route::patch('/pedidos/{pedido}/asignar', [\App\Http\Controllers\Mesero\PedidoController::class, 'asignar']) ->name('pedidos.asignar');
+
+    // Polling de Reactividad
+    Route::get('/polling/dashboard',          [\App\Http\Controllers\Mesero\PollingController::class, 'getEstadosDash'])   ->name('polling.dashboard');
+    Route::get('/polling/pedido/{pedido}',    [\App\Http\Controllers\Mesero\PollingController::class, 'getEstadoPedido']) ->name('polling.pedido');
 
     // Pagos
-    Route::get('/pagos/{pedido}',  [\App\Http\Controllers\Mesero\PagoController::class, 'create']) ->name('pagos.create');
-    Route::post('/pagos/{pedido}', [\App\Http\Controllers\Mesero\PagoController::class, 'store'])  ->name('pagos.store');
+    Route::get('/pagos/{pedido}',  [\App\Http\Controllers\Mesero\PagoController::class, 'create'])->name('pagos.create');
+    Route::post('/pagos/{pedido}', [\App\Http\Controllers\Mesero\PagoController::class, 'store']) ->name('pagos.store');
 
     // Boleta PDF
-    Route::get('/boleta/{pedido}', [\App\Http\Controllers\PdfController::class, 'boleta'])
-        ->name('boleta.pdf');
-        
+    Route::get('/boleta/{pedido}', [\App\Http\Controllers\PdfController::class, 'boleta'])->name('boleta.pdf');
+
     // Tiquetera Térmica POS
-    Route::get('pos/{pedido}', [\App\Http\Controllers\PdfController::class, 'pos'])
-        ->name('pos.print');
+    Route::get('/pos/{pedido}',    [\App\Http\Controllers\PdfController::class, 'pos'])   ->name('pos.print');
 });
 
 // ═══════════════════════════════════════════════════════════════════════════

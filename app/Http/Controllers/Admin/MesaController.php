@@ -23,7 +23,7 @@ class MesaController extends Controller
     {
         $request->validate([
             'numero' => 'required|unique:mesas,numero|max:10',
-            'estado' => 'required|in:disponible,ocupada,reservada',
+            'estado' => 'required|in:disponible,ocupada',
         ]);
 
         Mesa::create($request->only('numero', 'estado'));
@@ -42,7 +42,7 @@ class MesaController extends Controller
     {
         $request->validate([
             'numero' => 'required|max:10|unique:mesas,numero,' . $mesa->id,
-            'estado' => 'required|in:disponible,ocupada,reservada',
+            'estado' => 'required|in:disponible,ocupada',
         ]);
 
         $mesa->update($request->only('numero', 'estado'));

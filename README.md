@@ -20,9 +20,9 @@ Una vez levantado el entorno local (ej. `php artisan serve` e ir a `http://local
 
 | Rol de Usuario | Correo Electrónico | Contraseña |
 | :--- | :--- | :--- |
-| **Administrador** | `admin@stacion79.com` | `password` |
+| **Administrador** | `admin@stacion79.com` | `password123` |
 | **Mesero** | `mesero@stacion79.com` | `password123` |
-| **Cocina** | `cocina@stacion79.com` | `password` |
+| **Cocina** | `cocina@stacion79.com` | `password123` |
 
 *(Nota: En producción, se exige cambiar las contraseñas tras el primer inicio).*
 
@@ -46,6 +46,13 @@ Una vez levantado el entorno local (ej. `php artisan serve` e ir a `http://local
    php artisan migrate --seed
    ```
 6. Compilar assets locales para producción: `npm run build`
+
+## Pruebas de Calidad (Testing)
+El sistema incluye un conjunto de pruebas automatizadas (Feature Tests) escritas en **Pest PHP** para garantizar la integridad de los módulos de Administrador, Mesero, Cocina y la Autenticación.
+Para ejecutar la suite de pruebas localmente:
+```bash
+php artisan test
+```
 7. Levantar el servidor: `php artisan serve`
 
 ¡A disfrutar el sistema! 🍽️
